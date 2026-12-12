@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #061226;
+  --color-navy-900: #091B36;
+  --color-navy-800: #0F284E;
+  --color-navy-700: #17386B;
+
+  --color-clinic-950: #081A38;
+  --color-clinic-900: #0D2B5E;
+  --color-clinic-800: #144191;
+  --color-clinic-700: #1B56C4;
+  --color-clinic-600: #2568E8;
+  --color-clinic-500: #3B82F6;
+  --color-clinic-200: #C3D8FC;
+  --color-clinic-100: #E4EEFE;
+  --color-clinic-50: #F2F6FE;
+
+  /* OD (Right Eye) Sapphire & OS (Left Eye) Optical Teal */
+  --color-od-700: #1D4ED8;
+  --color-od-100: #DBEAFE;
+  --color-od-50: #EFF6FF;
+
+  --color-os-700: #0F766E;
+  --color-os-100: #CCFBF1;
+  --color-os-50: #F0FDFA;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 45, "WONK" 0;
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #2568E8;
+    outline-offset: 2px;
+  }
+
+  button:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Premium layered clinical card depth */
+.card-surface {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 40, 78, 0.08);
+  box-shadow:
+    0 1px 2px rgba(9, 27, 54, 0.04),
+    0 10px 26px -10px rgba(9, 27, 54, 0.08);
+}
+
+.card-surface-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-surface-hover:hover {
+  transform: translateY(-1px);
+  border-color: rgba(27, 86, 196, 0.22);
+  box-shadow:
+    0 2px 4px rgba(9, 27, 54, 0.05),
+    0 16px 32px -12px rgba(15, 40, 78, 0.14);
+}
+
+.card-tinted {
+  background: linear-gradient(180deg, #F8FAFD 0%, #F2F6FC 100%);
+  border: 1px solid rgba(15, 40, 78, 0.08);
+  box-shadow: 0 1px 2px rgba(9, 27, 54, 0.03);
+}
+
+.hero-sapphire {
+  background:
+    radial-gradient(110% 130% at 92% 10%, rgba(59, 130, 246, 0.34) 0%, rgba(27, 86, 196, 0) 56%),
+    radial-gradient(80% 100% at 8% 100%, rgba(14, 165, 233, 0.18) 0%, rgba(9, 27, 54, 0) 60%),
+    linear-gradient(135deg, #091B36 0%, #0E2F66 52%, #15459B 100%);
+  box-shadow:
+    0 1px 2px rgba(6, 18, 38, 0.18),
+    0 22px 46px -16px rgba(9, 27, 54, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.navy-sidebar {
+  background:
+    radial-gradient(120% 70% at 15% 0%, rgba(37, 104, 232, 0.22) 0%, rgba(8, 23, 48, 0) 55%),
+    linear-gradient(180deg, #07152B 0%, #0A1E3D 60%, #07162E 100%);
+}
+
+/* Smooth micro-interaction settling */
+.clinical-transition {
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hide clunky OS scrollbar inside dark sidebar */
+.sidebar-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle voice waveform bars */
+@keyframes voiceBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bar {
+  animation: voiceBar 0.85s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Optical recording ring pulse */
+@keyframes irisPulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+.iris-pulse {
+  animation: irisPulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-bar,
+  .iris-pulse {
+    animation: none;
+  }
+}

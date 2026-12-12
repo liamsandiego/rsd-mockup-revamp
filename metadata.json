@@ -1,0 +1,6 @@
+{
+  "name": "Raymundo San Diego Eye & Medical Clinic — EHR Redesign Prototype",
+  "description": "Tablet-first, voice-assisted electronic health records redesign prototype for Raymundo San Diego Eye & Medical Clinic (Valenzuela Clinic & Meycauayan).",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
